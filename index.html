@@ -1,8 +1,10 @@
+<!DOCTYPE html>
 <html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Product Manager</title>
+    <link rel="stylesheet" href="css/all.min.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
 
@@ -13,27 +15,33 @@
           <h1>Product Manager</h1>
           <p>Add, search, update and remove your products with ease.</p>
         </div>
-        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
-          <span id="themeIcon">🌙</span>
-          <span id="themeLabel">Dark Mode</span>
-        </button>
+        <div
+          class="tdnn"
+          id="themeToggle"
+          role="button"
+          tabindex="0"
+          aria-label="Toggle dark mode"
+          onclick="toggleTheme()"
+          onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleTheme(); }"
+        >
+          <div class="moon" id="themeMoon"></div>
+        </div>
       </div>
 
       <div class="action-row">
         <button class="btn btn-primary" onclick="openAddModal()">
-          <i
-            class="fa-solid fa-plus fa-canvas-roomy"
-            style="color: rgb(133, 133, 134)"
-          ></i>
+          <i class="fa-solid fa-plus"></i>
           Add New Product
         </button>
       </div>
 
       <div class="card">
-        <h2 class="card-title">📦 Products</h2>
+        <h2 class="card-title"><i class="fa-solid fa-box"></i> Products</h2>
 
         <div class="search-wrap">
-          <span class="search-icon">🔍</span>
+          <span class="search-icon"
+            ><i class="fa-solid fa-magnifying-glass"></i
+          ></span>
           <input
             placeholder="Search by name, category or description..."
             type="text"
@@ -78,7 +86,7 @@
             <input
               type="text"
               id="productName"
-              placeholder="e.g. Toshiba Laptop"
+              placeholder="e.g. Toshiba"
               oninput="updatePricePreview()"
             />
             <span class="field-error" id="productNameError"></span>
@@ -153,7 +161,7 @@
         </div>
       </div>
     </div>
-
+    <script src="js/all.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

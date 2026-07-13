@@ -21,10 +21,15 @@ var DISCOUNT_REGEX = /^\d+(\.\d+)?$/;
 /* ---------- Theme ---------- */
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  document.getElementById("themeIcon").textContent =
-    theme === "dark" ? "☀️" : "🌙";
-  document.getElementById("themeLabel").textContent =
-    theme === "dark" ? "Light Mode" : "Dark Mode";
+  var toggle = document.getElementById("themeToggle");
+  var moon = document.getElementById("themeMoon");
+  if (theme === "light") {
+    toggle.classList.add("day");
+    moon.classList.add("sun");
+  } else {
+    toggle.classList.remove("day");
+    moon.classList.remove("sun");
+  }
 }
 
 function toggleTheme() {
@@ -296,7 +301,7 @@ function displayProducts(term) {
 
   if (matches.length === 0) {
     tableBody.innerHTML =
-      "<tr><td colspan='10'><div class='empty-state'><div class='empty-icon'>🗂️</div>" +
+      "<tr><td colspan='10'><div class='empty-state'><div class='empty-icon'> <i class='fa-solid fa-file-circle-plus'></i> </div>" +
       (productStorage.length === 0
         ? 'No products yet. Click "Add New Product" above to get started.'
         : "No products match your search.") +
