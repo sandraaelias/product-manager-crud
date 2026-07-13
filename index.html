@@ -1,0 +1,159 @@
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="page">
+      <div class="topbar">
+        <div class="hero">
+          <h1>Product Manager</h1>
+          <p>Add, search, update and remove your products with ease.</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="openAddModal()">
+          <i
+            class="fa-solid fa-plus fa-canvas-roomy"
+            style="color: rgb(133, 133, 134)"
+          ></i>
+          Add New Product
+        </button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">📦 Products</h2>
+
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            placeholder="Search by name, category or description..."
+            type="text"
+            id="searchInput"
+            oninput="searchProduct(this.value)"
+          />
+        </div>
+        <div class="search-meta" id="searchMeta"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Qty</th>
+                <th>Original Price</th>
+                <th>Discount</th>
+                <th>Final Price</th>
+                <th>Description</th>
+                <th>Update</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="productModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="productModalTitle">Add New Product</h2>
+          <button class="modal-close" onclick="closeProductModal()">✕</button>
+        </div>
+        <div class="modal-form">
+          <div class="field">
+            <label for="productName">Product name</label>
+            <input
+              type="text"
+              id="productName"
+              placeholder="e.g. Toshiba Laptop"
+              oninput="updatePricePreview()"
+            />
+            <span class="field-error" id="productNameError"></span>
+          </div>
+          <div class="field">
+            <label for="productCategory">Category</label>
+            <input
+              type="text"
+              id="productCategory"
+              placeholder="e.g. Mobile 5G"
+              oninput="updatePricePreview()"
+            />
+            <span class="field-error" id="productCategoryError"></span>
+          </div>
+          <div class="field">
+            <label for="productPrice">Price</label>
+            <input
+              type="text"
+              id="productPrice"
+              placeholder="e.g. 8000"
+              oninput="updatePricePreview()"
+            />
+            <span class="field-error" id="productPriceError"></span>
+          </div>
+          <div class="field">
+            <label for="productDiscount">Discount Percentage</label>
+            <input
+              type="text"
+              id="productDiscount"
+              placeholder="e.g. 10"
+              oninput="updatePricePreview()"
+            />
+            <span class="field-error" id="productDiscountError"></span>
+          </div>
+          <div class="field">
+            <label for="productCount">Count (Quantity)</label>
+            <input
+              type="text"
+              id="productCount"
+              placeholder="e.g. 1"
+              oninput="updatePricePreview()"
+            />
+            <span class="field-error" id="productCountError"></span>
+          </div>
+          <div class="field full">
+            <label for="productDesc">Description (optional)</label>
+            <textarea
+              id="productDesc"
+              placeholder="Short description..."
+            ></textarea>
+          </div>
+
+          <div class="price-preview">
+            <div class="price-preview-row">
+              <span>Original Price</span>
+              <strong id="previewOriginal">$0.00</strong>
+            </div>
+            <div class="price-preview-row">
+              <span>Final Price</span>
+              <strong id="previewFinal" class="price-final">$0.00</strong>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn btn-ghost" onclick="closeProductModal()">
+              Cancel
+            </button>
+            <button class="btn btn-primary" onclick="saveProduct()">
+              Save Product
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
